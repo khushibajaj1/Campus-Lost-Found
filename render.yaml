@@ -1,0 +1,29 @@
+# Render Blueprint: one web service that serves the API and the built React app.
+# Same origin = no cross-site cookie or CORS headaches.
+services:
+  - type: web
+    name: campus-lost-found
+    runtime: node
+    plan: free
+    buildCommand: cd frontend && npm ci --include=dev && npm run build && cd ../backend && npm ci
+    startCommand: cd backend && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SERVE_FRONTEND
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: lax
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        sync: false        # your Render URL, e.g. https://campus-lost-found.onrender.com
+      - key: MONGODB_URI
+        sync: false        # MongoDB Atlas connection string
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
