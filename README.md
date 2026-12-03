@@ -2,8 +2,8 @@
 
 A full-stack web app where students report lost and found items, search and filter listings, and recover belongings through a verified claim workflow. Built with React, Express, MongoDB and JWT cookie authentication.
 
-**Live demo:** _add your Render URL here after deploying (see [docs/GITHUB_AND_DEPLOY.md](docs/GITHUB_AND_DEPLOY.md))_
-**API docs (Swagger):** `<your-url>/api/docs`
+**Live demo:** https://campus-lost-found-bxkb.onrender.com/
+**API docs (Swagger):** https://campus-lost-found-bxkb.onrender.com/api/docs
 
 ## Problem statement
 
