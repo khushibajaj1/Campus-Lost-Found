@@ -194,12 +194,6 @@ cd frontend && npm test
 Backend (48 tests): registration, login, duplicate emails, validation, sessions, forged tokens, role checks, item creation with uploads, search, filters, sorting, pagination, NoSQL-injection input, privacy of found items, ownership checks, the whole claim workflow (including concurrent duplicate claims and concurrent approvals), notifications, admin dashboard, suspension, moderation.
 Frontend (23 tests): login and register forms, validation, route guards, debounced search, filters, empty and error states, pagination, image uploader, claim form, item form.
 
-## Deployment
-
-See **[docs/GITHUB_AND_DEPLOY.md](docs/GITHUB_AND_DEPLOY.md)** for a click-by-click guide: GitHub upload, MongoDB Atlas, Cloudinary, and a free Render web service that serves the API and the frontend from one URL.
-
-An alternative split deploy (frontend on Vercel, API on Render) is supported: set `VITE_API_URL` on Vercel, `CLIENT_URL` and `COOKIE_SAMESITE=none` on Render. `frontend/vercel.json` already contains the SPA rewrite.
-
 ## Known limitations
 
 - Text search matches whole words (and stems), not partial words. `lap` will not find `laptop`. A regex or Atlas Search index would fix this.
